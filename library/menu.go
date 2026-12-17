@@ -3,16 +3,13 @@ package library
 import (
 	"bufio"
 	"fmt"
-	"os"
 	"strings"
 )
 
-func RunMenu() {
-	lib := NewLibrary()
-	scanner := bufio.NewScanner(os.Stdin)
+func RunMenu(lib *Library, scanner *bufio.Scanner) {
 
 	for {
-		fmt.Println("\n=== Library ===")
+		fmt.Println("\n Library  ")
 		fmt.Println("1. Add book")
 		fmt.Println("2. Borrow book")
 		fmt.Println("3. Return book")

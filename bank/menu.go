@@ -3,20 +3,11 @@ package bank
 import (
 	"bufio"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 )
 
-func RunMenu() {
-	account := BankAccount{
-		AccountNumber: "ACC001",
-		HolderName:    "Balnur",
-		Balance:       0,
-		Transactions:  []string{},
-	}
-
-	scanner := bufio.NewScanner(os.Stdin)
+func RunMenu(account *BankAccount, scanner *bufio.Scanner) {
 
 	for {
 		fmt.Println("\n Bank Account ")

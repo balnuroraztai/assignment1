@@ -13,8 +13,7 @@ type FullTimeEmployee struct {
 }
 
 func (e FullTimeEmployee) GetDetails() string {
-	return fmt.Sprintf(
-		"Full-time | ID: %d | Name: %s | Monthly salary: %.2f",
+	return fmt.Sprintf("ID: %d, Name: %s, Salary: %.2f",
 		e.ID, e.Name, e.MonthlySalary)
 }
 
@@ -26,9 +25,10 @@ type PartTimeEmployee struct {
 }
 
 func (e PartTimeEmployee) GetDetails() string {
-	return fmt.Sprintf(
-		"Part-time | ID: %d | Name: %s | Salary: %.2f",
-		e.ID, e.Name, e.HourlyRate*e.HoursWorked)
+	salary := e.HourlyRate * e.HoursWorked
+
+	return fmt.Sprintf("ID: %d, Name: %s, Salary: %.2f",
+		e.ID, e.Name, salary)
 }
 
 type Company struct {
@@ -42,7 +42,9 @@ func NewCompany() *Company {
 }
 
 func (c *Company) AddEmployee(id uint64, e Employee) error {
-	if _, exists := c.Employees[id]; exists {
+	_, exists := c.Employees[id]
+
+	if exists {
 		return fmt.Errorf("employee with ID %d already exists", id)
 	}
 
@@ -56,29 +58,31 @@ func (c *Company) ListEmployees() {
 	}
 }
 func RunMenu() {
-	c := NewCompany()
+	company := NewCompany()
 
-	fullTime := FullTimeEmployee{
+	employee1 := FullTimeEmployee{
 		ID:            1,
 		Name:          "Balnur",
 		MonthlySalary: 4000,
 	}
 
-	partTime := PartTimeEmployee{
+	employee2 := PartTimeEmployee{
 		ID:          2,
 		Name:        "Aiym",
 		HourlyRate:  30,
 		HoursWorked: 70,
 	}
 
-	if err := c.AddEmployee(fullTime.ID, fullTime); err != nil {
+	err := company.AddEmployee(employee1.ID, employee1)
+	if err != nil {
 		fmt.Println("Error:", err)
 	}
 
-	if err := c.AddEmployee(partTime.ID, partTime); err != nil {
+	err = company.AddEmployee(employee2.ID, employee2)
+	if err != nil {
 		fmt.Println("Error:", err)
 	}
 
 	fmt.Println("\n Employee Management System ")
-	c.ListEmployees()
+	company.ListEmployees()
 }
